@@ -268,13 +268,13 @@ Widget _buildQuickOverviewAndButton() {
       ),
       const SizedBox(height: 24),
 
-      // Bouton vert "+ Ajouter une dépense"
+      // Bouton Ajouter une dépense
       SizedBox(
         width: double.infinity,
         height: 52,
         child: ElevatedButton(
           onPressed: () {
-            // Ouvrira l'écran 2 "Saisie rapide" plus tard
+            // Ouvrira l'écran Saisie rapide
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF1B5E20),

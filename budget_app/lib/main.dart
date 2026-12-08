@@ -125,9 +125,7 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   double get _epargneNette {
-    final fluxNet = _totalRevenus - _totalDepenses;
-    final total = _epargneAccumulee + (fluxNet > 0 ? fluxNet : 0.0);
-    return total > 0 ? total : 0.0;
+    return _epargneAccumulee > 0 ? _epargneAccumulee : 0.0;
   }
 
   Future<void> _reinitialiserDonnees() async {
@@ -216,7 +214,6 @@ class _MainScreenState extends State<MainScreen> {
             ),
             ElevatedButton(
               onPressed: () {
-                FocusScope.of(dialogContext).unfocus();
                 final propre = controller.text
                     .replaceAll(' ', '')
                     .replaceAll(',', '.');
@@ -236,10 +233,6 @@ class _MainScreenState extends State<MainScreen> {
       },
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.dispose();
-    });
-
     if (ajout != null && mounted) {
       setState(() {
         _epargneAccumulee += ajout;
@@ -254,6 +247,8 @@ class _MainScreenState extends State<MainScreen> {
         ),
       );
     }
+
+    Future.delayed(const Duration(milliseconds: 300), controller.dispose);
   }
 
   @override
@@ -606,7 +601,7 @@ class _MainScreenState extends State<MainScreen> {
                 icon: Icons.savings_outlined,
                 iconColor: const Color(0xFF1B5E20),
                 iconBgColor: const Color(0xFF1B5E20).withOpacity(0.1),
-                label: 'Épargne ce mois',
+                label: 'Revenus ce mois',
                 amount: '${_totalRevenus.toStringAsFixed(2)} \$',
                 percentage: '↑ 18%',
                 percentageColor: const Color(0xFF1B5E20),

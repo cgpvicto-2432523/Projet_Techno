@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "175660548773",
+    "project_id": "budget-adaptatif",
+    "storage_bucket": "budget-adaptatif.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:175660548773:android:3338a6446fe591e865034c",
+        "android_client_info": {
+          "package_name": "com.example.budget_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsDFvpP06-J6dLdYo1Gp6znzxXxxvX3Ag"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
